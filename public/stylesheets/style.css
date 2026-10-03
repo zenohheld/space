@@ -1,0 +1,13 @@
+/* Space Theme Stylesheet */
+:root {
+  --space-bg: #090d16;
+  --space-surface: #111726;
+  --space-card: #161e31;
+  --space-accent: #38bdf8;
+}
+
+body.bg-space {
+  background-color: var(--space-bg);
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
