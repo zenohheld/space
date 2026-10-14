@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Space</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Custom Space Styles -->
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body class="bg-space text-light min-vh-100 d-flex flex-column">
+
+  <!-- Header Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark-subtle border-bottom border-secondary-subtle sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="/">
+        <span class="solar-icon">🪐</span>
+        <span class="brand-text">Space Explorer</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#spaceNavbar" aria-controls="spaceNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="spaceNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="/">Главная</a>
+          </li>
+          <% if (typeof nav === 'object' && nav && nav.length) { %>
+            <% nav.forEach(function(item) { %>
+              <li class="nav-item">
+                <a class="nav-link" href="/planets/<%= item.nick %>"><%= item.title %></a>
+              </li>
+            <% }); %>
+          <% } %>
+        </ul>
+
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <% if (typeof user !== 'undefined' && user) { %>
+            <li class="nav-item me-lg-3 my-1 my-lg-0">
+              <span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle px-3 py-2">
+                <i class="bi bi-person-check-fill me-1"></i> <%= user.username %>
+              </span>
+            </li>
+            <li class="nav-item">
+              <form action="/logout" method="post" class="d-inline">
+                <button type="submit" class="btn btn-outline-danger btn-sm">
+                  <i class="bi bi-box-arrow-right"></i> Выйти
+                </button>
+              </form>
+            </li>
+          <% } else { %>
+            <li class="nav-item">
+              <a class="btn btn-outline-info btn-sm" href="/logreg">
+                <i class="bi bi-box-arrow-in-right"></i> Войти / Регистрация
+              </a>
+            </li>
+          <% } %>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Body -->
+  <main class="container py-4 flex-grow-1">
+    <%- body %>
+  </main>
+
+  <!-- Space Footer -->
+  <footer class="footer mt-auto py-3 bg-dark-subtle border-top border-secondary-subtle">
+    <div class="container text-center text-secondary small">
+      <p class="mb-1">🌌 Образовательный проект «Space» по учебному пособию по Node.js, Express, MongoDB и EJS</p>
+      <p class="mb-0">Исследование Солнечной системы: от раскалённого Меркурия до ледяного Нептуна</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
