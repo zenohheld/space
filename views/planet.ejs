@@ -1,0 +1,80 @@
+<% layout('./layout/page.ejs') %>
+
+<div class="row align-items-center mb-4">
+  <div class="col-12">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-2">
+        <li class="breadcrumb-item"><a href="/" class="text-info text-decoration-none"><i class="bi bi-house-door"></i> Главная</a></li>
+        <li class="breadcrumb-item active text-light" aria-current="page"><%= title %></li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<div class="card bg-dark-subtle border-secondary-subtle p-4 p-md-5 rounded-4 shadow">
+  <div class="row g-4 align-items-center">
+    <div class="col-md-5 text-center">
+      <div class="planet-display-container p-3">
+        <img src="<%= picture %>" alt="<%= title %>" class="img-fluid planet-hero-image" style="max-height: 280px; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.6));">
+      </div>
+      <div class="mt-3">
+        <span class="badge bg-primary px-3 py-2 fs-6">Планета №<%= planet.order %> от Солнца</span>
+      </div>
+    </div>
+
+    <div class="col-md-7">
+      <div class="d-flex align-items-center gap-3 mb-2">
+        <h1 class="display-4 fw-bold text-light mb-0"><%= title %></h1>
+      </div>
+      <p class="text-info fs-5 mb-4"><i class="bi bi-tag-fill me-1"></i> <%= planet.type %></p>
+
+      <div class="planet-description mb-4">
+        <h4 class="text-light-emphasis h5 border-bottom border-secondary-subtle pb-2 mb-3">О планете:</h4>
+        <p class="fs-6 lead text-secondary-emphasis" style="line-height: 1.7;">
+          <%= desc %>
+        </p>
+      </div>
+
+      <!-- Quick characteristics -->
+      <div class="card bg-black bg-opacity-25 border-secondary-subtle p-3 rounded-3">
+        <h5 class="h6 text-info mb-3"><i class="bi bi-info-circle-fill me-1"></i> Астрономические параметры:</h5>
+        <div class="row g-2 small">
+          <div class="col-sm-6">
+            <span class="text-secondary">Расстояние до Солнца:</span>
+            <div class="fw-semibold text-light"><%= planet.distance || '—' %></div>
+          </div>
+          <div class="col-sm-6">
+            <span class="text-secondary">Экваториальный диаметр:</span>
+            <div class="fw-semibold text-light"><%= planet.diameter || '—' %></div>
+          </div>
+          <div class="col-sm-6">
+            <span class="text-secondary">Масса:</span>
+            <div class="fw-semibold text-light"><%= planet.mass || '—' %></div>
+          </div>
+          <div class="col-sm-6">
+            <span class="text-secondary">Известных спутников:</span>
+            <div class="fw-semibold text-light"><%= planet.moons %></div>
+          </div>
+          <div class="col-sm-6">
+            <span class="text-secondary">Длительность суток:</span>
+            <div class="fw-semibold text-light"><%= planet.dayLength || '—' %></div>
+          </div>
+          <div class="col-sm-6">
+            <span class="text-secondary">Период обращения (год):</span>
+            <div class="fw-semibold text-light"><%= planet.yearLength || '—' %></div>
+          </div>
+          <div class="col-12 mt-2">
+            <span class="text-secondary">Температура:</span>
+            <div class="fw-semibold text-warning"><%= planet.temperature || '—' %></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 d-flex gap-3">
+        <a href="/" class="btn btn-outline-secondary">
+          <i class="bi bi-arrow-left me-1"></i> На главную
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
