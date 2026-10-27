@@ -3,7 +3,27 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+var mongoose = require('mongoose');
 var ejsLayoutEngine = require('./utils/ejsLayoutEngine');
+var seedPlanets = require('./utils/seedPlanets');
+
+var mongoUrl = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/space2024';
+
+mongoose.connect(mongoUrl)
+  .then(async function() {
+    console.log('Connected to MongoDB: ' + mongoUrl);
+    try {
+      var result = await seedPlanets();
+      if (result.inserted > 0) {
+        console.log('Automatically seeded ' + result.inserted + ' planets into database (total: ' + result.count + ')');
+      }
+    } catch (seedErr) {
+      console.error('Auto-seed error:', seedErr);
+    }
+  })
+  .catch(function(err) {
+    console.error('MongoDB connection error:', err);
+  });
 
 var indexRouter = require('./routes/index');
 
@@ -14,7 +34,6 @@ app.engine('ejs', ejsLayoutEngine);
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 
-// Basic security headers
 app.use(function(req, res, next) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
@@ -27,7 +46,6 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
-// Avoid 404 logs for browser /favicon.ico requests
 app.get('/favicon.ico', function(req, res) {
   res.status(204).end();
 });
