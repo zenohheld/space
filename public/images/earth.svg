@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <radialGradient id="oceanGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#3895d3" />
+      <stop offset="40%" stop-color="#1261a0" />
+      <stop offset="80%" stop-color="#072f5f" />
+      <stop offset="100%" stop-color="#02122b" />
+    </radialGradient>
+    <filter id="earthAtmosphere" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="10" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <clipPath id="earthClip">
+      <circle cx="200" cy="200" r="150" />
+    </clipPath>
+  </defs>
+  <!-- Atmosphere Outer Glow -->
+  <circle cx="200" cy="200" r="158" fill="#58b2ff" opacity="0.3" filter="url(#earthAtmosphere)" />
+  <!-- Planet Body -->
+  <g clip-path="url(#earthClip)">
+    <circle cx="200" cy="200" r="150" fill="url(#oceanGrad)" />
+    <!-- Continents (Eurasia, Africa, Americas) -->
+    <path d="M170,90 Q220,80 250,110 Q280,140 260,180 Q220,190 190,160 Q170,140 170,90 Z" fill="#38761d" opacity="0.85" />
+    <path d="M180,180 Q230,190 220,250 Q190,290 170,260 Q150,220 180,180 Z" fill="#6aa84f" opacity="0.85" />
+    <path d="M100,100 Q140,90 130,140 Q110,160 80,150 Q70,120 100,100 Z" fill="#274e13" opacity="0.85" />
+    <path d="M110,180 Q140,210 130,280 Q100,270 90,220 Q80,190 110,180 Z" fill="#38761d" opacity="0.85" />
+    <!-- Clouds -->
+    <path d="M70,110 Q140,130 200,95 Q260,110 320,100 Q270,130 220,115 Q150,145 70,110 Z" fill="#ffffff" opacity="0.65" />
+    <path d="M90,220 Q160,200 230,225 Q300,210 330,230 Q260,245 200,235 Q130,250 90,220 Z" fill="#ffffff" opacity="0.6" />
+    <path d="M130,150 Q180,170 240,160 Q210,185 150,180 Z" fill="#ffffff" opacity="0.55" />
+    <!-- Shadow Overlay -->
+    <path d="M200,50 A150,150 0 0,1 200,350 A150,130 0 0,0 200,50" fill="#000000" opacity="0.5" />
+  </g>
+</svg>
