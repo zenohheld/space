@@ -8,7 +8,6 @@ var ejsLayoutEngine = require('./utils/ejsLayoutEngine');
 var seedPlanets = require('./utils/seedPlanets');
 
 var mongoUrl = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/space2024';
-
 mongoose.connect(mongoUrl)
   .then(async function() {
     console.log('Connected to MongoDB: ' + mongoUrl);
@@ -26,14 +25,18 @@ mongoose.connect(mongoUrl)
   });
 
 var indexRouter = require('./routes/index');
+var planetsRouter = require('./routes/planets');
 
 var app = express();
 app.disable('x-powered-by');
 
+
+// View engine setup using EJS 3.x with layout support
 app.engine('ejs', ejsLayoutEngine);
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 
+// Basic security headers
 app.use(function(req, res, next) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
@@ -46,18 +49,24 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
+// Avoid 404 logs and session writes for browser /favicon.ico requests
 app.get('/favicon.ico', function(req, res) {
   res.status(204).end();
 });
 
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.use('/', indexRouter);
 
+// Application routes
+app.use('/', indexRouter);
+app.use('/planets', planetsRouter);
+
+// Catch 404 and forward to error handler
 app.use(function(req, res, next) {
   next(createError(404, 'Страница не найдена'));
 });
 
+// Error handler
 app.use(function(err, req, res, next) {
   var status = err.status || err.statusCode || 500;
   res.locals.message = err.message || 'Внутренняя ошибка сервера';
@@ -65,5 +74,7 @@ app.use(function(err, req, res, next) {
   res.status(status);
   res.render('error', { title: 'Ошибка ' + status });
 });
+
+app.locals.mongoose = mongoose;
 
 module.exports = app;
