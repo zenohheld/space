@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <radialGradient id="jupiterGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fbe2ba" />
+      <stop offset="40%" stop-color="#d89c62" />
+      <stop offset="75%" stop-color="#9c5825" />
+      <stop offset="100%" stop-color="#3e1904" />
+    </radialGradient>
+    <clipPath id="jupiterClip">
+      <circle cx="200" cy="200" r="150" />
+    </clipPath>
+  </defs>
+  <circle cx="200" cy="200" r="150" fill="url(#jupiterGrad)" />
+  <g clip-path="url="#jupiterClip">
+    <!-- Atmospheric Bands -->
+    <path d="M50,110 Q200,125 350,110 L350,135 Q200,150 50,135 Z" fill="#8c4417" opacity="0.55" />
+    <path d="M50,145 Q200,130 350,145 L350,170 Q200,155 50,170 Z" fill="#c9894e" opacity="0.45" />
+    <path d="M50,180 Q200,195 350,180 L350,215 Q200,230 50,215 Z" fill="#7a3811" opacity="0.6" />
+    <path d="M50,225 Q200,210 350,225 L350,250 Q200,235 50,250 Z" fill="#ad6e37" opacity="0.45" />
+    <path d="M50,260 Q200,270 350,260 L350,285 Q200,295 50,285 Z" fill="#672f0b" opacity="0.5" />
+    <!-- Great Red Spot -->
+    <ellipse cx="245" cy="230" rx="35" ry="22" fill="#b83318" opacity="0.9" />
+    <ellipse cx="245" cy="230" rx="25" ry="14" fill="#db5235" opacity="0.85" />
+    <ellipse cx="245" cy="230" rx="14" ry="7" fill="#ff8166" opacity="0.9" />
+    <!-- Shadow Overlay -->
+    <path d="M200,50 A150,150 0 0,1 200,350 A150,130 0 0,0 200,50" fill="#000000" opacity="0.45" />
+  </g>
+</svg>
