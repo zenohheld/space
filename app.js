@@ -58,6 +58,8 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 
 // Application routes
+app.use(require('./middlewares/createMenu.js'));
+
 app.use('/', indexRouter);
 app.use('/planets', planetsRouter);
 
