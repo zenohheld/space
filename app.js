@@ -1,15 +1,31 @@
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
+var crypto = require('crypto');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var mongoose = require('mongoose');
+var session = require('express-session');
+var MongoStore = require('connect-mongo');
 var ejsLayoutEngine = require('./utils/ejsLayoutEngine');
 var seedPlanets = require('./utils/seedPlanets');
 
 var mongoUrl = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/space2024';
-mongoose.connect(mongoUrl)
-  .then(async function() {
+var isProduction = process.env.NODE_ENV === 'production';
+
+// Resolve session secret from environment (generate ephemeral secret only for local dev)
+var sessionSecret = process.env.SESSION_SECRET;
+if (!sessionSecret) {
+  if (isProduction) {
+    throw new Error('SESSION_SECRET environment variable must be set in production.');
+  }
+  sessionSecret = crypto.randomBytes(32).toString('hex');
+  console.warn('Warning: SESSION_SECRET is not set. Using a random temporary secret for this session.');
+}
+
+// Single shared MongoDB connection for both Mongoose and connect-mongo
+var mongoClientPromise = mongoose.connect(mongoUrl)
+  .then(async function(mongooseInstance) {
     console.log('Connected to MongoDB: ' + mongoUrl);
     try {
       var result = await seedPlanets();
@@ -19,10 +35,15 @@ mongoose.connect(mongoUrl)
     } catch (seedErr) {
       console.error('Auto-seed error:', seedErr);
     }
+    return mongooseInstance.connection.getClient();
   })
   .catch(function(err) {
     console.error('MongoDB connection error:', err);
+    throw err;
   });
+
+// Prevent unhandled rejection warning at startup if MongoDB is temporarily unavailable
+mongoClientPromise.catch(function() {});
 
 var indexRouter = require('./routes/index');
 var planetsRouter = require('./routes/planets');
@@ -30,6 +51,9 @@ var planetsRouter = require('./routes/planets');
 var app = express();
 app.disable('x-powered-by');
 
+if (process.env.TRUST_PROXY === 'true') {
+  app.set('trust proxy', 1);
+}
 
 // View engine setup using EJS 3.x with layout support
 app.engine('ejs', ejsLayoutEngine);
@@ -56,10 +80,29 @@ app.get('/favicon.ico', function(req, res) {
 
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Session configuration sharing the single Mongoose MongoClient
+app.use(session({
+  name: 'connect.sid',
+  secret: sessionSecret,
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.COOKIE_SECURE === 'true',
+    maxAge: 60 * 60 * 1000 // 1 hour
+  },
+  store: MongoStore.create({
+    clientPromise: mongoClientPromise,
+    ttl: 60 * 60
+  })
+}));
 
-// Application routes
+
+// Navigation menu and authenticated user middlewares
 app.use(require('./middlewares/createMenu.js'));
 
+// Application routes
 app.use('/', indexRouter);
 app.use('/planets', planetsRouter);
 
