@@ -98,6 +98,15 @@ app.use(session({
   })
 }));
 
+// Expose one-time flash message to views
+app.use(function(req, res, next) {
+  res.locals.flash = null;
+  if (req.session && req.session.flash) {
+    res.locals.flash = req.session.flash;
+    delete req.session.flash;
+  }
+  next();
+});
 
 // Navigation menu and authenticated user middlewares
 app.use(require('./middlewares/createMenu.js'));
