@@ -7,7 +7,7 @@ module.exports = async function(req, res, next) {
     return next();
   }
   try {
-    var menu = await Planet.find(null, { _id: 0, title: 1, nick: 1 });
+    var menu = await Planet.find(null, { _id: 0, title: 1, nick: 1, order: 1 }).sort({ order: 1 });
     if (menu && menu.length !== 0) {
       res.locals.nav = menu;
     }
