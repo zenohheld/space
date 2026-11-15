@@ -3,6 +3,13 @@ var router = express.Router();
 var Planet = require('../models/planet').Planet;
 var incrementVisit = require('../utils/visitCounter').incrementVisit;
 
+function renderLogreg(res, statusCode, errorMessage) {
+  return res.status(statusCode).render('logreg', {
+    title: 'Вход и регистрация',
+    error: errorMessage
+  });
+}
+
 /* GET home page. */
 router.get('/', async function(req, res, next) {
   try {
@@ -17,6 +24,12 @@ router.get('/', async function(req, res, next) {
   } catch (err) {
     next(err);
   }
+});
+
+/* GET login/registration page. */
+router.get('/logreg', function(req, res) {
+  incrementVisit(req);
+  renderLogreg(res, 200, null);
 });
 
 module.exports = router;
