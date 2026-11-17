@@ -110,6 +110,7 @@ app.use(function(req, res, next) {
 
 // Navigation menu and authenticated user middlewares
 app.use(require('./middlewares/createMenu.js'));
+app.use(require('./middlewares/createUser.js'));
 
 // Application routes
 app.use('/', indexRouter);
