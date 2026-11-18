@@ -107,4 +107,20 @@ router.post('/logreg', async function(req, res, next) {
   }
 });
 
+/* POST logout. */
+router.post('/logout', function(req, res, next) {
+  if (!req.session) {
+    res.clearCookie('connect.sid', { path: '/' });
+    return res.redirect('/');
+  }
+  req.session.destroy(function(err) {
+    if (err) {
+      console.error('Error destroying session:', err);
+      return next(err);
+    }
+    res.clearCookie('connect.sid', { path: '/' });
+    return res.redirect('/');
+  });
+});
+
 module.exports = router;
