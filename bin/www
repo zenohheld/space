@@ -3,32 +3,83 @@
 var app = require('../app');
 var debug = require('debug')('space:server');
 var http = require('http');
+var mongoose = require('mongoose');
 
 var port = normalizePort(process.env.PORT || '3000');
 app.set('port', port);
 
 var server = http.createServer(app);
+
 server.listen(port);
 server.on('error', onError);
 server.on('listening', onListening);
 
+process.on('SIGINT', shutdown);
+process.on('SIGTERM', shutdown);
+
 function normalizePort(val) {
   var portNumber = parseInt(val, 10);
-  if (isNaN(portNumber)) { return val; }
-  if (portNumber >= 0) { return portNumber; }
+  if (isNaN(portNumber)) {
+    return val;
+  }
+  if (portNumber >= 0) {
+    return portNumber;
+  }
   return false;
 }
 
 function onError(error) {
-  if (error.syscall !== 'listen') { throw error; }
+  if (error.syscall !== 'listen') {
+    throw error;
+  }
   var bind = typeof port === 'string' ? 'Pipe ' + port : 'Port ' + port;
-  if (error.code === 'EACCES') { console.error(bind + ' requires elevated privileges'); process.exit(1); }
-  if (error.code === 'EADDRINUSE') { console.error(bind + ' is already in use'); process.exit(1); }
-  throw error;
+  switch (error.code) {
+    case 'EACCES':
+      console.error(bind + ' requires elevated privileges');
+      process.exit(1);
+      break;
+    case 'EADDRINUSE':
+      console.error(bind + ' is already in use');
+      process.exit(1);
+      break;
+    default:
+      throw error;
+  }
 }
 
 function onListening() {
   var addr = server.address();
-  debug('Listening on ' + (typeof addr === 'string' ? 'pipe ' + addr : 'port ' + addr.port));
+  var bind = typeof addr === 'string' ? 'pipe ' + addr : 'port ' + addr.port;
+  debug('Listening on ' + bind);
   console.log('🚀 Space website running at http://localhost:' + addr.port);
+}
+
+var isShuttingDown = false;
+function shutdown(signal) {
+  if (isShuttingDown) {
+    return;
+  }
+  isShuttingDown = true;
+  console.log('\nReceived ' + signal + ', shutting down gracefully...');
+
+  server.close(function() {
+    if (mongoose.connection.readyState !== 0) {
+      mongoose.connection.close()
+        .then(function() {
+          console.log('MongoDB connection closed.');
+          process.exit(0);
+        })
+        .catch(function(err) {
+          console.error('Error closing MongoDB connection:', err);
+          process.exit(1);
+        });
+    } else {
+      process.exit(0);
+    }
+  });
+
+  setTimeout(function() {
+    console.error('Forced shutdown after timeout.');
+    process.exit(1);
+  }, 10000).unref();
 }
