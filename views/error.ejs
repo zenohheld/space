@@ -1,0 +1,21 @@
+<% layout('./layout/page.ejs') %>
+
+<div class="row justify-content-center my-5">
+  <div class="col-md-8 text-center">
+    <div class="card bg-dark-subtle border-danger p-4 p-md-5 rounded-4 shadow">
+      <div class="fs-1 text-danger mb-2">🪐 ⚠️</div>
+      <h1 class="display-5 fw-bold text-danger"><%= message || 'Произошла ошибка' %></h1>
+      <h2 class="h4 text-secondary my-3">Статус: <%= error && error.status ? error.status : 500 %></h2>
+      <% if (error && error.stack) { %>
+        <div class="text-start mt-4">
+          <pre class="bg-black p-3 rounded text-danger-emphasis small overflow-auto" style="max-height: 250px;"><%= error.stack %></pre>
+        </div>
+      <% } %>
+      <div class="mt-4">
+        <a href="/" class="btn btn-outline-info">
+          <i class="bi bi-house-door me-1"></i> Вернуться на главную страницу
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
