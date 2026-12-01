@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <radialGradient id="uranusGrad" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#dcfcfc" />
+      <stop offset="40%" stop-color="#8ee2e2" />
+      <stop offset="75%" stop-color="#429b9b" />
+      <stop offset="100%" stop-color="#113e3e" />
+    </radialGradient>
+    <filter id="uranusGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="7" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  <circle cx="200" cy="200" r="155" fill="#8ee2e2" opacity="0.2" filter="url(#uranusGlow)" />
+  <circle cx="200" cy="200" r="150" fill="url(#uranusGrad)" />
+  <!-- Delicate Vertical Ring because Uranus rotates on its side! -->
+  <ellipse cx="200" cy="200" rx="22" ry="185" fill="none" stroke="#aff7f7" stroke-width="4" opacity="0.4" />
+  <!-- Subtle cloud bands -->
+  <ellipse cx="200" cy="200" rx="150" ry="148" fill="none" stroke="#baf9f9" stroke-width="3" opacity="0.2" />
+  <!-- Shadow Overlay -->
+  <path d="M200,50 A150,150 0 0,1 200,350 A150,130 0 0,0 200,50" fill="#000000" opacity="0.45" />
+</svg>
